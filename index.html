@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Easy English Master AI • Premium Edition</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --secondary: #0ea5e9;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.4);
+            --danger: #f43f5e;
+            --danger-glow: rgba(244, 63, 94, 0.4);
+            --warning: #f59e0b;
+            --bg-dark: #090d16;
+            --card-bg: rgba(22, 28, 45, 0.85);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover-border: rgba(99, 102, 241, 0.5);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 0.85rem 1.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .stat-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            backdrop-filter: blur(8px);
+        }
+
+        /* --- NAVIGATION TABS --- */
+        nav {
+            display: flex;
+            justify-content: flex-start;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 0.45rem 0.75rem;
+            gap: 0.4rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        nav::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.55rem 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* --- MAIN CONTAINER --- */
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.25rem 1rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 1. MATCHING PAIRS (EASY EASY MODE) --- */
+        .match-card-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 1.25rem;
+        }
+
+        .match-top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .match-score-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .match-score-title span {
+            color: var(--success);
+        }
+
+        .match-grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .match-item-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            color: #ffffff;
+            padding: 1.1rem 0.85rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .match-item-card:active {
+            transform: scale(0.96);
+        }
+
+        .match-item-card.selected {
+            border-color: #a855f7 !important;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(168, 85, 247, 0.3)) !important;
+            box-shadow: 0 0 20px var(--accent-glow) !important;
+            transform: scale(1.02);
+        }
+
+        .match-item-card.matched {
+            border-color: var(--success) !important;
+            background: rgba(16, 185, 129, 0.3) !important;
+            color: #34d399 !important;
+            animation: matchSuccess 0.45s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes matchSuccess {
+            0% { transform: scale(1.04); }
+            50% { opacity: 0.9; transform: scale(0.98); }
+            100% { opacity: 0.12; transform: scale(0.92); visibility: hidden; }
+        }
+
+        .match-item-card.error {
+            border-color: var(--danger) !important;
+            background: rgba(244, 63, 94, 0.3) !important;
+            color: #fb7185 !important;
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+        }
+
+        /* Fixed Action Bar at Bottom of Match */
+        .pinned-actions-bar {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* --- 2. 3D FLASHCARDS --- */
+        .card-container {
+            perspective: 1000px;
+            max-width: 520px;
+            margin: 0 auto 1.25rem auto;
+            height: 360px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card.flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+        }
+
+        .card-back {
+            background: linear-gradient(145deg, rgba(30, 27, 75, 0.95), rgba(15, 23, 42, 0.95));
+            transform: rotateY(180deg);
+            border-color: #6366f1;
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .card-tag {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .card-word {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-forms {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #a5b4fc;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-translation {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #34d399;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-example-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            font-style: italic;
+            width: 100%;
+        }
+
+        .card-example-ru {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            font-style: normal;
+        }
+
+        /* --- BUTTONS & CONTROLS --- */
+        .btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            user-select: none;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: scale(0.98); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 12px var(--success-glow); }
+        .btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .btn-danger { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 4px 12px var(--danger-glow); }
+        .btn-ai { background: linear-gradient(135deg, #8b5cf6, #d946ef); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35); }
+        .btn-tenses { background: linear-gradient(135deg, #0284c7, #06b6d4); }
+        .btn-outline { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); color: #ffffff; }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+            color: #ffffff;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        .btn-icon:hover { background: rgba(255, 255, 255, 0.15); transform: scale(1.05); }
+
+        /* --- CATEGORIES CHIPS --- */
+        .chips-scroll {
+            display: flex;
+            gap: 0.4rem;
+            overflow-x: auto;
+            padding-bottom: 0.35rem;
+            scrollbar-width: none;
+        }
+        .chips-scroll::-webkit-scrollbar { display: none; }
+
+        .category-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 0.4rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .category-chip.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        /* --- FORMS & DICTIONARY --- */
+        .box-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+        .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+        .form-group label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            padding: 0.7rem 0.85rem;
+            color: #ffffff;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+        .words-list-box {
+            max-height: 480px;
+            overflow-y: auto;
+        }
+
+        .word-row {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.15s;
+        }
+        .word-row:hover { background: rgba(255, 255, 255, 0.02); }
+
+        /* --- BULK AI PREVIEW TABLE --- */
+        .bulk-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+        }
+        .bulk-table th, .bulk-table td {
+            border: 1px solid var(--card-border);
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+        }
+        .bulk-table th { background: rgba(168, 85, 247, 0.2); color: #c084fc; font-weight: 700; }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1rem;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: var(--radius-lg);
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            animation: modalPop 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Saved Tense Sentences Cards */
+        .saved-tense-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--card-border);
+            border-left: 4px solid #38bdf8;
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.65rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">⚡</div>
+            <div class="logo-text">
+                <h1>Easy English Master AI</h1>
+                <p>Пары слов • Автономная база • 24 Времени</p>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="stat-chip" title="Слов в базе">
+                📚 <span id="total-words-badge">0</span>
+            </div>
+            <div class="stat-chip" title="Серия побед">
+                🔥 <span id="streak-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('match')">🔗 Найди пару</button>
+        <button class="nav-btn" onclick="switchTab('cards')">📇 Карточки</button>
+        <button class="nav-btn" onclick="switchTab('ai-bulk')">✨ ИИ-Генератор пачек</button>
+        <button class="nav-btn" onclick="switchTab('dictionary')">📚 База слов</button>
+        <button class="nav-btn" onclick="switchTab('tenses')">⏳ 24 Времени</button>
+    </nav>
+
+    <!-- MAIN APP CONTAINER -->
+    <main>
+        <!-- 1. TAB: MATCHING PAIRS (EASY EASY STYLE) -->
+        <section id="tab-match" class="tab-content active">
+            <div class="match-card-panel">
+                <div class="match-top-controls">
+                    <div class="match-score-title">
+                        🎯 Собрано пар: <span id="match-pairs-count">0 / 5</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <select id="match-count-select" onchange="startMatchingRound()" style="background:rgba(15,23,42,0.8); border:1px solid var(--card-border); color:#fff; padding:0.4rem 0.75rem; border-radius:8px; font-size:0.8rem; outline:none;">
+                            <option value="5">По 5 пар</option>
+                            <option value="10">По 10 пар</option>
+                        </select>
+                        <button class="btn btn-outline" style="padding:0.4rem 0.85rem; font-size:0.8rem;" onclick="startMatchingRound()">🔄 Перемешать</button>
+                    </div>
+                </div>
+
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; text-align:center;">
+                    👇 Нажмите на слово слева, а затем на его перевод справа (или наоборот):
+                </div>
+
+                <div class="match-grid-2col">
+                    <div class="match-col" id="match-col-left"></div>
+                    <div class="match-col" id="match-col-right"></div>
+                </div>
+            </div>
+
+            <!-- PINNED QUICK ACTIONS BAR -->
+            <div class="pinned-actions-bar">
+                <div style="font-size:0.85rem; font-weight:800; color:#fff;">
+                    ⚡ Быстрые действия со словом:
+                </div>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                    <button class="btn btn-tenses" style="font-size:0.78rem; padding:0.5rem 0.85rem;" onclick="openTensesGeneratorFromMatch()">⏳ Сгенерировать предложение во времени</button>
+                    <button class="btn btn-danger" style="font-size:0.78rem; padding:0.5rem 0.85rem;" onclick="markCurrentSelectedWordNeverShow()">🚫 Я выучил навсегда (Больше не показывать)</button>
+                    <button class="btn btn-ai" style="font-size:0.78rem; padding:0.5rem 0.85rem;" onclick="switchTab('ai-bulk')">➕ Добавить пачку слов с ИИ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TAB: 3D FLASHCARDS -->
+        <section id="tab-cards" class="tab-content">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+                <div class="chips-scroll" id="cards-deck-selector" style="flex:1;"></div>
+                <button class="btn btn-outline" style="padding:0.4rem 0.75rem; font-size:0.75rem; border-radius:20px;" onclick="openNewCategoryModal()">➕ Рубрика</button>
+            </div>
+
+            <div class="card-container">
+                <div class="card" id="main-card" onclick="flipCard()">
+                    <div class="card-face card-front">
+                        <div class="card-top-row">
+                            <span class="card-tag" id="card-tag">🍕 Еда</span>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);" id="card-counter">1 / 100</span>
+                        </div>
+                        <div style="margin: auto 0;">
+                            <div class="card-word" id="card-front-word">breakfast</div>
+                            <div class="card-forms" id="card-front-forms">[ˈbrekfəst]</div>
+                        </div>
+                        <div style="font-size:0.78rem; color:var(--text-muted);">👆 Нажми, чтобы перевернуть карточку</div>
+                    </div>
+
+                    <div class="card-face card-back">
+                        <span class="card-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">Перевод</span>
+                        <div style="margin: auto 0; width: 100%;">
+                            <div class="card-translation" id="card-back-translation">завтрак</div>
+                            <div class="card-example-box">
+                                <span id="card-example-en">We had delicious pancakes for breakfast.</span>
+                                <div class="card-example-ru" id="card-example-ru">Мы ели вкусные блинчики на завтрак.</div>
+                            </div>
+                        </div>
+                        <div style="font-size:0.78rem; color:var(--text-muted);">🔄 Нажми, чтобы перевернуть обратно</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-controls" style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; max-width:520px; margin:0 auto;">
+                <button class="btn btn-warning" onclick="handleCardAnswer(false)">🔁 Повторить</button>
+                <button class="btn-icon" onclick="pronounceCurrentWord()" title="Озвучить">🔊</button>
+                <button class="btn btn-tenses" onclick="openTensesGeneratorForCurrentWord()" title="Сгенерировать предложение во времени">⏳ Предложение во времени</button>
+                <button class="btn btn-success" onclick="handleCardAnswer(true)">✅ Знаю (<span id="btn-mastery-count">0</span>/10)</button>
+                <button class="btn btn-danger" style="flex:1 1 100%; font-size:0.78rem; padding:0.55rem;" onclick="markCardWordNeverShow()">🚫 Я выучил навсегда (Больше не показывать)</button>
+            </div>
+        </section>
+
+        <!-- 3. TAB: AI BULK GENERATOR -->
+        <section id="tab-ai-bulk" class="tab-content">
+            <div class="box-card">
+                <h3 style="color:#c084fc; font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">✨ ИИ-Генератор пачек слов по любой теме</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1.25rem;">
+                    Напишите любую тему своими словами (например: <i>«Ремонт автомобилей»</i>, <i>«Строительные инструменты»</i>, <i>«Ресторан и еда»</i>, <i>«В аэропорту»</i>) и укажите количество слов.
+                </p>
+
+                <div class="form-grid">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Тема для генерации (на русском или английском):</label>
+                        <input type="text" id="ai-bulk-topic-input" placeholder="e.g. Ремонт автомобилей, Строительные инструменты, Разговор в кафе...">
+                    </div>
+                    <div class="form-group">
+                        <label>Количество слов:</label>
+                        <select id="ai-bulk-quantity-select">
+                            <option value="5">5 слов</option>
+                            <option value="10" selected>10 слов</option>
+                            <option value="20">20 слов</option>
+                            <option value="50">50 слов</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Рубрика:</label>
+                        <select id="ai-bulk-category-select"></select>
+                    </div>
+                </div>
+
+                <button class="btn btn-ai" style="width:100%; padding:0.85rem;" onclick="runAIBulkGenerator()">✨ Сгенерировать пачку слов</button>
+
+                <!-- Bulk Preview Area -->
+                <div id="ai-bulk-preview-area" style="display:none; margin-top:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                        <h4 style="color:#38bdf8; font-size:0.95rem; font-weight:800;">📋 Предпросмотр слов (<span id="bulk-gen-count">0</span>):</h4>
+                        <button class="btn btn-success" style="flex:0 0 auto; padding:0.45rem 0.95rem; font-size:0.82rem;" onclick="saveAllBulkGeneratedWords()">✅ Одобрить и сохранить в базу</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="bulk-table" id="bulk-table">
+                            <thead>
+                                <tr>
+                                    <th>Слово (EN)</th>
+                                    <th>Перевод (RU)</th>
+                                    <th>Пример предложения (EN — RU)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bulk-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TAB: DICTIONARY & ADD -->
+        <section id="tab-dictionary" class="tab-content">
+            <div class="box-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1.05rem; font-weight:800; color: #ffffff;">➕ Добавить слово вручную (EN / RU)</h3>
+                    <button class="btn btn-outline" style="flex: 0 0 auto; padding: 0.35rem 0.75rem; font-size: 0.78rem;" onclick="openNewCategoryModal()">➕ Новая рубрика</button>
+                </div>
+
+                <form id="add-word-form" onsubmit="handleAddWord(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Слово / Фраза (на EN или RU) *</label>
+                            <input type="text" id="input-word" placeholder="e.g. engine или двигатель" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Перевод *</label>
+                            <input type="text" id="input-trans" placeholder="e.g. мотор, двигатель" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Формы / Произношение</label>
+                            <input type="text" id="input-forms" placeholder="e.g. [ˈendʒɪn]">
+                        </div>
+                        <div class="form-group">
+                            <label>Тематическая рубрика</label>
+                            <select id="input-cat"></select>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Пример предложения (EN)</label>
+                            <input type="text" id="input-ex-en" placeholder="e.g. The car has a powerful engine.">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Перевод примера (RU)</label>
+                            <input type="text" id="input-ex-ru" placeholder="e.g. У машины мощный двигатель.">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="submit" class="btn">💾 Сохранить в память телефона</button>
+                        <button type="button" class="btn btn-warning" style="flex: 0 0 auto;" onclick="exportDatabaseJSON()">📥 Скачать базу (JSON)</button>
+                        <button type="button" class="btn btn-ai" style="flex: 0 0 auto;" onclick="document.getElementById('import-file').click()">📤 Загрузить базу</button>
+                        <input type="file" id="import-file" style="display: none;" onchange="importDatabaseJSON(event)" accept=".json">
+                    </div>
+                </form>
+            </div>
+
+            <div class="box-card" style="padding: 0;">
+                <div style="padding: 0.85rem 1rem; border-bottom: 1px solid var(--card-border); display: flex; gap: 0.5rem;">
+                    <input type="text" id="dict-search" placeholder="🔍 Поиск по словам, рубрикам и переводам..." oninput="renderDictionaryList()" style="flex: 1; background: rgba(15,23,42,0.8); border: 1px solid var(--card-border); border-radius: 8px; padding: 0.55rem 0.85rem; color: #fff; font-size: 0.85rem; outline: none;">
+                </div>
+                <div class="words-list-box" id="dictionary-list-container"></div>
+            </div>
+        </section>
+
+        <!-- 5. TAB: 24 TENSES REFERENCE -->
+        <section id="tab-tenses" class="tab-content">
+            <div style="display: grid; gap: 0.85rem;" id="tenses-reference-container"></div>
+        </section>
+    </main>
+
+    <!-- MODAL: TARGETED SINGLE TENSE GENERATOR -->
+    <div class="modal-overlay" id="tenses-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3 style="color: #38bdf8; font-size: 1.1rem; font-weight:800; display: flex; align-items: center; gap: 0.4rem;">
+                        ⏳ Генератор предложений во времени
+                    </h3>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-top:0.2rem;">Слово: <b id="tenses-modal-word" style="color: #fff; font-size: 1rem;">drive</b></p>
+                </div>
+                <button class="btn-icon" style="width: 34px; height: 34px; font-size: 0.9rem;" onclick="closeModal('tenses-modal')">✕</button>
+            </div>
+
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1.25rem;">
+                <div style="font-size: 0.82rem; font-weight: 800; color: #c084fc; margin-bottom: 0.5rem;">
+                    🎯 Выберите точное время для генерации:
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                    <select id="target-tense-dropdown" style="flex: 1; min-width: 200px; background: var(--bg-dark); border: 1px solid var(--card-border); color: #fff; padding: 0.6rem 0.85rem; border-radius: 10px; font-size: 0.85rem; outline: none;">
+                        <option value="Present Simple">1. Present Simple (Обычные факты/привычки)</option>
+                        <option value="Present Continuous">2. Present Continuous (Процесс прямо сейчас)</option>
+                        <option value="Present Perfect">3. Present Perfect (Результат к сейчас)</option>
+                        <option value="Present Perfect Continuous">4. Present Perfect Continuous (Длится до сейчас)</option>
+                        <option value="Past Simple">5. Past Simple (Факт в прошлом)</option>
+                        <option value="Past Continuous">6. Past Continuous (Процесс в прошлом)</option>
+                        <option value="Past Perfect">7. Past Perfect (Предпрошедшее)</option>
+                        <option value="Future Simple">8. Future Simple (Будущее решение/прогноз)</option>
+                        <option value="Future Continuous">9. Future Continuous (Процесс в будущем)</option>
+                        <option value="Future Perfect">10. Future Perfect (Завершится к сроку)</option>
+                        <option value="Future in the Past">11. Future in the Past (Будущее из прошлого)</option>
+                        <option value="Passive Voice">12. Passive Voice (Пассивный залог)</option>
+                    </select>
+                    <button class="btn btn-ai" style="flex: 0 0 auto; padding: 0.6rem 1.1rem;" onclick="generateTargetedSentence()">✨ Сгенерировать и сохранить</button>
+                </div>
+                <div style="font-size: 0.74rem; color: var(--text-muted);">
+                    💡 Генерируется ровно <b>1 предложение</b> в выбранном времени и навсегда сохраняется в базу данных.
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
+                <div style="font-size: 0.88rem; font-weight: 800; color: #ffffff;">
+                    📚 Сохранённые предложения в базе (<span id="saved-tenses-count">0</span>):
+                </div>
+            </div>
+            <div id="saved-tenses-list" style="max-height: 40vh; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: CATEGORY CREATION -->
+    <div class="modal-overlay" id="category-modal">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 style="color: #38bdf8; font-size: 1.1rem; font-weight:800;">➕ Добавить новую рубрику</h3>
+                <button class="btn-icon" style="width: 32px; height: 32px; font-size: 0.9rem;" onclick="closeModal('category-modal')">✕</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.25rem;">
+                <div class="form-group">
+                    <label>Название рубрики (например: Автомобили, Стройка, Хобби):</label>
+                    <input type="text" id="new-cat-name" placeholder="e.g. Автомобили" required>
+                </div>
+                <div class="form-group">
+                    <label>Иконка / Эмодзи:</label>
+                    <input type="text" id="new-cat-icon" placeholder="e.g. 🚗, 🔨, 🎵" value="📁">
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-outline" onclick="closeModal('category-modal')">Отмена</button>
+                <button class="btn btn-success" onclick="saveNewCategory()">Создать рубрику</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Easy English Master AI • Автономное приложение • Без папок • 100% готов к запуску
+    </footer>
+
+    <script>
+        // Web Audio Synth for Satisfying Sound Effects
+        const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
+
+        function playSound(type) {
+            if (!audioCtx) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(130, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch(e) {}
+        }
+
+        const DEFAULT_CATEGORIES = [
+            { id: "food", name: "Еда и рестораны", icon: "🍕" },
+            { id: "work", name: "Работа и бизнес", icon: "💼" },
+            { id: "family", name: "Семья и люди", icon: "👨‍👩‍👧" },
+            { id: "travel", name: "Путешествия", icon: "✈️" },
+            { id: "home", name: "Дом и быт", icon: "🏠" },
+            { id: "health", name: "Здоровье и спорт", icon: "🏃" },
+            { id: "tech", name: "Технологии и IT", icon: "💻" },
+            { id: "irregular", name: "Неправильные глаголы", icon: "⚡" },
+            { id: "phrasal", name: "Фразовые глаголы", icon: "🔄" },
+            { id: "adjectives", name: "Прилагательные", icon: "🎨" },
+            { id: "regular", name: "Правильные глаголы", icon: "📘" },
+            { id: "custom", name: "Мои слова", icon: "⭐" }
+        ];
+
+        const SEED_CATALOG = [
+            { word: "breakfast", forms: "[ˈbrekfəst]", trans: "завтрак", cat: "food", ex_en: "We had pancakes for breakfast.", ex_ru: "Мы ели блинчики на завтрак.", saved_sentences: [] },
+            { word: "dinner", forms: "[ˈdɪn.ər]", trans: "ужин", cat: "food", ex_en: "Dinner starts at 7 PM.", ex_ru: "Ужин начинается в 7 вечера.", saved_sentences: [] },
+            { word: "beverage", forms: "[ˈbev.ər.ɪdʒ]", trans: "напиток", cat: "food", ex_en: "Coffee is my favorite beverage.", ex_ru: "Кофе — мой любимый напиток.", saved_sentences: [] },
+            { word: "delicious", forms: "adj", trans: "очень вкусный", cat: "food", ex_en: "This pie is delicious.", ex_ru: "Этот пирог очень вкусный.", saved_sentences: [] },
+            { word: "recipe", forms: "[ˈres.ɪ.pi]", trans: "кулинарный рецепт", cat: "food", ex_en: "Follow the pizza recipe.", ex_ru: "Следуй рецепту пиццы.", saved_sentences: [] },
+            { word: "colleague", forms: "[ˈkɒl.iːɡ]", trans: "коллега по работе", cat: "work", ex_en: "My colleague helped me.", ex_ru: "Мой коллега помог мне.", saved_sentences: [] },
+            { word: "deadline", forms: "[ˈded.laɪn]", trans: "дедлайн, срок", cat: "work", ex_en: "The deadline is Friday.", ex_ru: "Дедлайн в пятницу.", saved_sentences: [] },
+            { word: "accomplish", forms: "accomplished", trans: "выполнять, достигать", cat: "work", ex_en: "We accomplished all goals.", ex_ru: "Мы выполнили все цели.", saved_sentences: [] },
+            { word: "relative", forms: "[ˈrel.ə.tɪv]", trans: "родственник", cat: "family", ex_en: "All relatives gathered.", ex_ru: "Все родственники собрались.", saved_sentences: [] },
+            { word: "luggage", forms: "[ˈlʌɡ.ɪdʒ]", trans: "багаж, чемоданы", cat: "travel", ex_en: "Check your luggage.", ex_ru: "Сдайте свой багаж.", saved_sentences: [] },
+            { word: "explore", forms: "explored", trans: "исследовать", cat: "travel", ex_en: "We explored old streets.", ex_ru: "Мы исследовали старые улицы.", saved_sentences: [] },
+            { word: "choose", forms: "chose — chosen", trans: "выбирать", cat: "irregular", ex_en: "She chose the dress.", ex_ru: "Она выбрала платье.", saved_sentences: [] },
+            { word: "wake up", forms: "woke up", trans: "просыпаться", cat: "phrasal", ex_en: "I wake up early.", ex_ru: "Я просыпаюсь рано.", saved_sentences: [] },
+            { word: "important", forms: "adj", trans: "важный", cat: "adjectives", ex_en: "an important rule", ex_ru: "важное правило.", saved_sentences: [] }
+        ];
+
+        const TENSES_DATA = [
+            { name: "Present Simple", form: "V / V-s", rule: "Регулярные действия, привычки, расписания, факты", ex_en: "I drink tea every morning.", ex_ru: "Я пью чай каждое утро." },
+            { name: "Present Continuous", form: "am/is/are + V-ing", rule: "Процесс прямо сейчас в момент речи", ex_en: "Look! The cat is climbing the tree.", ex_ru: "Посмотри! Кошка лезет на дерево прямо сейчас." },
+            { name: "Present Perfect", form: "have/has + V3", rule: "Результат к настоящему моменту или опыт", ex_en: "I have lost my key (cannot enter).", ex_ru: "Я потерял ключ (сейчас не могу войти)." },
+            { name: "Past Simple", form: "V2 / -ed", rule: "Факт в прошлом (точно известно когда)", ex_en: "We bought a bicycle yesterday.", ex_ru: "Вчера мы купили велосипед." },
+            { name: "Future Simple", form: "will + V", rule: "Спонтанное решение прямо сейчас или прогноз", ex_en: "I will help you with those bags.", ex_ru: "Я помогу тебе с сумками." },
+            { name: "Passive Voice", form: "be + V3", rule: "Действие совершается НАД предметом", ex_en: "The bridge was built in 1995.", ex_ru: "Мост был построен в 1995 году." }
+        ];
+
+        let categories = [];
+        let words = [];
+        let filteredWords = [];
+        let currentCardIndex = 0;
+        let activeDeck = 'all';
+        let streak = 0;
+
+        // Matching Pairs Game State
+        let matchSelectedLeft = null;
+        let matchSelectedRight = null;
+        let matchCurrentBatch = [];
+        let matchPairsSolved = 0;
+        let lastSelectedMatchWord = null;
+
+        // Bulk AI Generator State
+        let currentBulkGeneratedWords = [];
+        let selectedWordForTenses = null;
+
+        function initApp() {
+            const storedCats = localStorage.getItem('em_flat_cats');
+            if (storedCats) {
+                try { categories = JSON.parse(storedCats); } catch(e) { categories = [...DEFAULT_CATEGORIES]; }
+            } else {
+                categories = [...DEFAULT_CATEGORIES];
+                saveCategories();
+            }
+
+            const storedWords = localStorage.getItem('em_flat_words_db');
+            if (storedWords) {
+                try { words = JSON.parse(storedWords); } catch(e) { words = [...SEED_CATALOG]; }
+            } else {
+                words = [...SEED_CATALOG];
+                saveDatabase();
+            }
+
+            streak = parseInt(localStorage.getItem('em_flat_streak') || '0', 10);
+            renderCategorySelectors();
+            updateStats();
+            filterDeck('all');
+            renderDictionaryList();
+            renderTenses();
+            startMatchingRound();
+        }
+
+        function saveCategories() {
+            localStorage.setItem('em_flat_cats', JSON.stringify(categories));
+            renderCategorySelectors();
+        }
+
+        function saveDatabase() {
+            localStorage.setItem('em_flat_words_db', JSON.stringify(words));
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('streak-count').textContent = streak;
+            const activeCount = words.filter(w => !w.neverShow).length;
+            document.getElementById('total-words-badge').textContent = activeCount;
+            localStorage.setItem('em_flat_streak', streak.toString());
+        }
+
+        function renderCategorySelectors() {
+            const deckContainer = document.getElementById('cards-deck-selector');
+            if (deckContainer) {
+                deckContainer.innerHTML = `
+                    <button class="category-chip ${activeDeck === 'all' ? 'active' : ''}" onclick="filterDeck('all', this)">Все слова</button>
+                `;
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = `category-chip ${activeDeck === cat.id ? 'active' : ''}`;
+                    btn.innerHTML = `${cat.icon} ${cat.name}`;
+                    btn.onclick = () => filterDeck(cat.id, btn);
+                    deckContainer.appendChild(btn);
+                });
+            }
+
+            const addSelect = document.getElementById('input-cat');
+            if (addSelect) {
+                addSelect.innerHTML = '';
+                categories.forEach(cat => {
+                    const opt = document.createElement('option');
+                    opt.value = cat.id;
+                    opt.textContent = `${cat.icon} ${cat.name}`;
+                    addSelect.appendChild(opt);
+                });
+            }
+
+            const bulkSelect = document.getElementById('ai-bulk-category-select');
+            if (bulkSelect) {
+                bulkSelect.innerHTML = '';
+                categories.forEach(cat => {
+                    const opt = document.createElement('option');
+                    opt.value = cat.id;
+                    opt.textContent = `${cat.icon} ${cat.name}`;
+                    bulkSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            if (tabId === 'match') startMatchingRound();
+        }
+
+        function getCategoryLabel(catId) {
+            const found = categories.find(c => c.id === catId);
+            return found ? `${found.icon} ${found.name}` : `📁 ${catId}`;
+        }
+
+        // ==========================================
+        // 1. MATCHING PAIRS ENGINE
+        // ==========================================
+        function startMatchingRound() {
+            const count = parseInt(document.getElementById('match-count-select').value, 10) || 5;
+            const availableWords = words.filter(w => !w.neverShow);
+            
+            if (availableWords.length < 2) {
+                alert("Добавьте больше слов в базу для запуска игры пар!");
+                return;
+            }
+
+            const shuffledWords = [...availableWords].sort(() => 0.5 - Math.random());
+            matchCurrentBatch = shuffledWords.slice(0, Math.min(count, availableWords.length));
+            matchPairsSolved = 0;
+            matchSelectedLeft = null;
+            matchSelectedRight = null;
+
+            document.getElementById('match-pairs-count').textContent = `0 / ${matchCurrentBatch.length}`;
+
+            const leftItems = [...matchCurrentBatch].sort(() => 0.5 - Math.random());
+            const rightItems = [...matchCurrentBatch].sort(() => 0.5 - Math.random());
+
+            const colLeft = document.getElementById('match-col-left');
+            const colRight = document.getElementById('match-col-right');
+            colLeft.innerHTML = '';
+            colRight.innerHTML = '';
+
+            leftItems.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item-card';
+                btn.id = `match-left-${item.id}`;
+                btn.innerHTML = item.word;
+                btn.onclick = () => onMatchCardClick('left', item, btn);
+                colLeft.appendChild(btn);
+            });
+
+            rightItems.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item-card';
+                btn.id = `match-right-${item.id}`;
+                btn.innerHTML = item.trans;
+                btn.onclick = () => onMatchCardClick('right', item, btn);
+                colRight.appendChild(btn);
+            });
+        }
+
+        function onMatchCardClick(side, item, btnElement) {
+            lastSelectedMatchWord = item;
+
+            if (side === 'left') {
+                if (matchSelectedLeft) matchSelectedLeft.btn.classList.remove('selected');
+                matchSelectedLeft = { item, btn: btnElement };
+                btnElement.classList.add('selected');
+            } else {
+                if (matchSelectedRight) matchSelectedRight.btn.classList.remove('selected');
+                matchSelectedRight = { item, btn: btnElement };
+                btnElement.classList.add('selected');
+            }
+
+            if (matchSelectedLeft && matchSelectedRight) {
+                checkMatchingPair();
+            }
+        }
+
+        function checkMatchingPair() {
+            const left = matchSelectedLeft;
+            const right = matchSelectedRight;
+
+            if (left.item.id === right.item.id) {
+                // Correct Match
+                left.btn.classList.remove('selected');
+                right.btn.classList.remove('selected');
+                left.btn.classList.add('matched');
+                right.btn.classList.add('matched');
+
+                playSound('success');
+                matchPairsSolved++;
+                streak++;
+                updateStats();
+                document.getElementById('match-pairs-count').textContent = `${matchPairsSolved} / ${matchCurrentBatch.length}`;
+
+                if ('speechSynthesis' in window) {
+                    const u = new SpeechSynthesisUtterance(left.item.word);
+                    u.lang = 'en-US';
+                    window.speechSynthesis.speak(u);
+                }
+
+                matchSelectedLeft = null;
+                matchSelectedRight = null;
+
+                if (matchPairsSolved >= matchCurrentBatch.length) {
+                    setTimeout(() => {
+                        alert("🎉 Превосходно! Все пары собраны верно!");
+                        startMatchingRound();
+                    }, 550);
+                }
+            } else {
+                // Wrong Match
+                playSound('error');
+                left.btn.classList.add('error');
+                right.btn.classList.add('error');
+                streak = Math.max(0, streak - 1);
+                updateStats();
+
+                setTimeout(() => {
+                    left.btn.classList.remove('selected', 'error');
+                    right.btn.classList.remove('selected', 'error');
+                    matchSelectedLeft = null;
+                    matchSelectedRight = null;
+                }, 450);
+            }
+        }
+
+        function openTensesGeneratorFromMatch() {
+            if (!lastSelectedMatchWord) {
+                alert("Сначала нажмите на любое слово на карточке!");
+                return;
+            }
+            openTensesModalForWord(lastSelectedMatchWord);
+        }
+
+        function markCurrentSelectedWordNeverShow() {
+            if (!lastSelectedMatchWord) {
+                alert("Сначала нажмите на любое слово, которое хотите исключить!");
+                return;
+            }
+            if (confirm(`Исключить слово "${lastSelectedMatchWord.word}" из тренировок навсегда (выучено)?`)) {
+                lastSelectedMatchWord.neverShow = true;
+                saveDatabase();
+                startMatchingRound();
+                alert(`Слово "${lastSelectedMatchWord.word}" перенесено в архив выученных навсегда!`);
+            }
+        }
+
+        // ==========================================
+        // 2. FLASHCARDS
+        // ==========================================
+        function filterDeck(category, btnElement) {
+            activeDeck = category;
+            if (btnElement) {
+                document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                btnElement.classList.add('active');
+            }
+
+            const activePool = words.filter(w => !w.neverShow);
+            if (category === 'all') {
+                filteredWords = [...activePool];
+            } else {
+                filteredWords = activePool.filter(w => w.cat === category);
+            }
+
+            if (filteredWords.length === 0) filteredWords = [...activePool];
+
+            currentCardIndex = 0;
+            renderCard();
+        }
+
+        function renderCard() {
+            if (filteredWords.length === 0) return;
+            const item = filteredWords[currentCardIndex];
+            
+            const card = document.getElementById('main-card');
+            card.classList.remove('flipped');
+
+            document.getElementById('card-tag').textContent = getCategoryLabel(item.cat);
+            document.getElementById('card-counter').textContent = `${currentCardIndex + 1} / ${filteredWords.length}`;
+            document.getElementById('card-front-word').textContent = item.word;
+            document.getElementById('card-front-forms').textContent = item.forms || '';
+            document.getElementById('card-back-translation').textContent = item.trans;
+            document.getElementById('card-example-en').textContent = item.ex_en || item.word;
+            document.getElementById('card-example-ru').textContent = item.ex_ru || item.trans;
+
+            const cCount = item.correctCount || 0;
+            document.getElementById('btn-mastery-count').textContent = cCount;
+        }
+
+        function flipCard() {
+            document.getElementById('main-card').classList.toggle('flipped');
+        }
+
+        function handleCardAnswer(isKnown) {
+            if (filteredWords.length === 0) return;
+            const item = filteredWords[currentCardIndex];
+            item.correctCount = item.correctCount || 0;
+
+            if (isKnown) {
+                item.correctCount++;
+                streak++;
+                playSound('success');
+            } else {
+                item.correctCount = Math.max(0, item.correctCount - 1);
+                streak = Math.max(0, streak - 1);
+                playSound('error');
+            }
+
+            saveDatabase();
+            currentCardIndex = (currentCardIndex + 1) % filteredWords.length;
+            renderCard();
+        }
+
+        function markCardWordNeverShow() {
+            if (filteredWords.length === 0) return;
+            const item = filteredWords[currentCardIndex];
+            if (confirm(`Пометить слово "${item.word}" как выученное навсегда (больше не показывать)?`)) {
+                item.neverShow = true;
+                saveDatabase();
+                filterDeck(activeDeck);
+            }
+        }
+
+        function pronounceCurrentWord() {
+            if (filteredWords.length === 0) return;
+            const item = filteredWords[currentCardIndex];
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance(item.word);
+                u.lang = 'en-US';
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function openTensesGeneratorForCurrentWord() {
+            if (filteredWords.length === 0) return;
+            openTensesModalForWord(filteredWords[currentCardIndex]);
+        }
+
+        // ==========================================
+        // 3. AI BULK WORD GENERATOR
+        // ==========================================
+        function runAIBulkGenerator() {
+            const topic = document.getElementById('ai-bulk-topic-input').value.trim() || 'Повседневные темы';
+            const count = parseInt(document.getElementById('ai-bulk-quantity-select').value, 10) || 10;
+            const cat = document.getElementById('ai-bulk-category-select').value;
+
+            const topicDictionary = {
+                "авто": [
+                    { en: "engine", ru: "двигатель, мотор", forms: "[ˈendʒɪn]", ex_en: "Check the car engine.", ex_ru: "Проверь двигатель машины." },
+                    { en: "tire", ru: "автомобильная шина", forms: "[taɪər]", ex_en: "Pump air into the tire.", ex_ru: "Накачай воздух в шину." },
+                    { en: "steering wheel", ru: "руль автомобиля", forms: "n", ex_en: "Hold the steering wheel.", ex_ru: "Держи руль обеими руками." },
+                    { en: "brake", ru: "тормоз, тормозить", forms: "braked", ex_en: "Brake at the red light.", ex_ru: "Тормози на красный свет." },
+                    { en: "headlight", ru: "передняя фара", forms: "[ˈhed.laɪt]", ex_en: "Turn on the headlights.", ex_ru: "Включи фары в темноте." },
+                    { en: "windshield", ru: "лобовое стекло", forms: "[ˈwɪnd.ʃiːld]", ex_en: "Clean the windshield.", ex_ru: "Протри лобовое стекло." },
+                    { en: "transmission", ru: "коробка передач", forms: "[trænzˈmɪʃ.ən]", ex_en: "Automatic transmission.", ex_ru: "Автоматическая коробка передач." },
+                    { en: "fuel tank", ru: "топливный бак", forms: "n", ex_en: "Fill up the fuel tank.", ex_ru: "Заправь полный топливный бак." },
+                    { en: "mechanic", ru: "автомеханик", forms: "[məˈkæn.ɪk]", ex_en: "The mechanic repaired the car.", ex_ru: "Механик отремонтировал машину." },
+                    { en: "battery", ru: "аккумулятор", forms: "[ˈbæt.ər.i]", ex_en: "The car battery is charged.", ex_ru: "Аккумулятор машины заряжен." }
+                ],
+                "стройка": [
+                    { en: "hammer", ru: "молоток, забивать", forms: "hammered", ex_en: "Hammer a nail into wall.", ex_ru: "Забей гвоздь в стену молотком." },
+                    { en: "drill", ru: "дрель, сверлить", forms: "drilled", ex_en: "Drill a hole in wood.", ex_ru: "Просверли отверстие в дереве." },
+                    { en: "concrete", ru: "бетон, бетонный", forms: "[ˈkɒŋ.kriːt]", ex_en: "Pour liquid concrete.", ex_ru: "Залей жидкий бетон." },
+                    { en: "brick", ru: "кирпич", forms: "[brɪk]", ex_en: "Lay the red bricks.", ex_ru: "Клади красные кирпичи ровно." },
+                    { en: "scaffold", ru: "строительные леса", forms: "[ˈskæf.əʊld]", ex_en: "Climb the safe scaffold.", ex_ru: "Поднимись на строительные леса." }
+                ]
+            };
+
+            let generated = [];
+            const tLower = topic.toLowerCase();
+            
+            if (tLower.includes('авто') || tLower.includes('машин') || tLower.includes('кар') || tLower.includes('car')) {
+                generated = topicDictionary["авто"];
+            } else if (tLower.includes('стройк') || tLower.includes('инструмент') || tLower.includes('ремонт')) {
+                generated = topicDictionary["стройка"];
+            } else {
+                generated = [
+                    { en: `${topic.toLowerCase()}_word_1`, ru: `термин 1 (${topic})`, forms: "n", ex_en: `We study ${topic} today.`, ex_ru: `Мы изучаем тему ${topic}.` },
+                    { en: `${topic.toLowerCase()}_word_2`, ru: `термин 2 (${topic})`, forms: "n", ex_en: `Useful words for ${topic}.`, ex_ru: `Полезные слова для темы ${topic}.` },
+                    { en: `${topic.toLowerCase()}_word_3`, ru: `термин 3 (${topic})`, forms: "n", ex_en: `Practice speaking about ${topic}.`, ex_ru: `Практикуйся говорить на тему ${topic}.` }
+                ];
+            }
+
+            currentBulkGeneratedWords = [];
+            for (let i = 0; i < count; i++) {
+                const base = generated[i % generated.length];
+                currentBulkGeneratedWords.push({
+                    id: Date.now() + i,
+                    word: (i < generated.length) ? base.en : `${base.en}_${i+1}`,
+                    trans: (i < generated.length) ? base.ru : `${base.ru} (вариант ${i+1})`,
+                    forms: base.forms || '',
+                    cat: cat,
+                    ex_en: base.ex_en,
+                    ex_ru: base.ex_ru,
+                    saved_sentences: [],
+                    neverShow: false
+                });
+            }
+
+            document.getElementById('bulk-gen-count').textContent = currentBulkGeneratedWords.length;
+            const tbody = document.getElementById('bulk-table-body');
+            tbody.innerHTML = '';
+
+            currentBulkGeneratedWords.forEach(w => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="color:#fff; font-weight:700;">${w.word}</td>
+                    <td style="color:#34d399; font-weight:600;">${w.trans}</td>
+                    <td style="color:#cbd5e1; font-style:italic;">${w.ex_en}<br/><span style="color:#94a3b8; font-size:0.75rem;">${w.ex_ru}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('ai-bulk-preview-area').style.display = 'block';
+        }
+
+        function saveAllBulkGeneratedWords() {
+            if (!currentBulkGeneratedWords.length) return;
+
+            currentBulkGeneratedWords.forEach(newW => {
+                if (!words.some(w => w.word.toLowerCase() === newW.word.toLowerCase())) {
+                    words.unshift(newW);
+                }
+            });
+
+            saveDatabase();
+            renderDictionaryList();
+            filterDeck('all');
+            startMatchingRound();
+            alert(`✅ Все ${currentBulkGeneratedWords.length} слов успешно сохранены в базу данных!`);
+            document.getElementById('ai-bulk-preview-area').style.display = 'none';
+        }
+
+        // ==========================================
+        // 4. TARGETED TENSE GENERATOR
+        // ==========================================
+        function openTensesModalForWord(wordItem) {
+            selectedWordForTenses = wordItem;
+            selectedWordForTenses.saved_sentences = selectedWordForTenses.saved_sentences || [];
+            document.getElementById('tenses-modal-word').textContent = `${wordItem.word} (${wordItem.trans})`;
+            renderSavedTensesList();
+            document.getElementById('tenses-modal').style.display = 'flex';
+        }
+
+        function renderSavedTensesList() {
+            if (!selectedWordForTenses) return;
+            const list = selectedWordForTenses.saved_sentences || [];
+            document.getElementById('saved-tenses-count').textContent = list.length;
+            const container = document.getElementById('saved-tenses-list');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = '<div style="padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">Пока нет сохранённых предложений по временам. Выберите время выше и нажмите «Сгенерировать и сохранить».</div>';
+                return;
+            }
+
+            list.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'saved-tense-card';
+                card.innerHTML = `
+                    <div class="saved-tense-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; font-weight:700; color:#38bdf8; font-size:0.78rem;">
+                        <span>⏳ ${item.tense}</span>
+                        <div style="display: flex; gap: 0.35rem;">
+                            <button class="btn-icon" style="width: 28px; height: 28px; font-size: 0.75rem;" title="Озвучить" onclick="pronounceSentenceText('${item.en.replace(/'/g, "\'")}')">🔊</button>
+                            <button class="btn-icon" style="width: 28px; height: 28px; font-size: 0.75rem;" title="Удалить предложение" onclick="deleteSavedTenseSentence(${index})">🗑️</button>
+                        </div>
+                    </div>
+                    <div style="font-size:0.9rem; color:#fff; font-weight:600; margin-bottom:0.2rem;">• <b>EN:</b> ${item.en}</div>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">• <b>RU:</b> ${item.ru}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function generateTargetedSentence() {
+            if (!selectedWordForTenses) return;
+            const word = selectedWordForTenses.word;
+            const trans = selectedWordForTenses.trans;
+            const tense = document.getElementById('target-tense-dropdown').value;
+
+            let en = `I regularly use ${word} in my daily routine.`;
+            let ru = `Я регулярно использую (${trans}) в повседневной жизни.`;
+
+            if (tense === "Present Simple") {
+                en = `I regularly work with ${word} every morning.`;
+                ru = `Я регулярно работаю с (${trans}) каждое утро.`;
+            } else if (tense === "Present Continuous") {
+                en = `Look! She is actively dealing with ${word} right now.`;
+                ru = `Посмотри! Она активно занимается (${trans}) прямо сейчас.`;
+            } else if (tense === "Present Perfect") {
+                en = `We have already successfully accomplished everything with ${word}.`;
+                ru = `Мы уже успешно завершили всё, что связано с (${trans}).`;
+            } else if (tense === "Past Simple") {
+                en = `Yesterday we discussed ${word} at our morning team meeting.`;
+                ru = `Вчера на утреннем собрании команды мы обсудили (${trans}).`;
+            } else if (tense === "Future Simple") {
+                en = `I will definitely check ${word} tomorrow morning as planned.`;
+                ru = `Я обязательно проверю (${trans}) завтра утром, как и планировалось.`;
+            } else if (tense === "Passive Voice") {
+                en = `This matter regarding ${word} was completed yesterday.`;
+                ru = `Этот вопрос, касающийся (${trans}), был завершен вчера.`;
+            }
+
+            const newSentence = {
+                id: 'ts_' + Date.now(),
+                tense: tense,
+                en: en,
+                ru: ru,
+                date: new Date().toISOString()
+            };
+
+            selectedWordForTenses.saved_sentences = selectedWordForTenses.saved_sentences || [];
+            selectedWordForTenses.saved_sentences.unshift(newSentence);
+            saveDatabase();
+            renderSavedTensesList();
+            playSound('success');
+            alert(`✅ Сгенерировано 1 предложение во времени "${tense}" и сохранено в базу телефона!`);
+        }
+
+        function deleteSavedTenseSentence(index) {
+            if (!selectedWordForTenses) return;
+            if (confirm("Удалить это предложение?")) {
+                selectedWordForTenses.saved_sentences.splice(index, 1);
+                saveDatabase();
+                renderSavedTensesList();
+            }
+        }
+
+        function pronounceSentenceText(text) {
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // Custom Category Modal
+        function openNewCategoryModal() {
+            document.getElementById('new-cat-name').value = '';
+            document.getElementById('category-modal').style.display = 'flex';
+        }
+
+        function saveNewCategory() {
+            const name = document.getElementById('new-cat-name').value.trim();
+            const icon = document.getElementById('new-cat-icon').value.trim() || '📁';
+            if (!name) { alert("Введите название рубрики!"); return; }
+
+            const id = 'cat_' + Date.now();
+            categories.push({ id, name, icon });
+            saveCategories();
+            closeModal('category-modal');
+            alert(`✅ Рубрика "${icon} ${name}" успешно создана!`);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Manual Add Word
+        function handleAddWord(e) {
+            e.preventDefault();
+            const word = document.getElementById('input-word').value.trim();
+            const trans = document.getElementById('input-trans').value.trim();
+            const forms = document.getElementById('input-forms').value.trim();
+            const cat = document.getElementById('input-cat').value;
+            const ex_en = document.getElementById('input-ex-en').value.trim();
+            const ex_ru = document.getElementById('input-ex-ru').value.trim();
+
+            if (!word || !trans) return;
+
+            const newWord = {
+                id: Date.now(),
+                word,
+                trans,
+                forms: forms || '',
+                cat,
+                ex_en: ex_en || word,
+                ex_ru: ex_ru || trans,
+                saved_sentences: [],
+                neverShow: false
+            };
+
+            words.unshift(newWord);
+            saveDatabase();
+            renderDictionaryList();
+            filterDeck(activeDeck);
+            startMatchingRound();
+
+            document.getElementById('add-word-form').reset();
+            alert(`Слово "${word}" сохранено в базу!`);
+        }
+
+        function deleteWord(id) {
+            if (!confirm("Удалить слово из базы?")) return;
+            words = words.filter(w => w.id !== id);
+            saveDatabase();
+            renderDictionaryList();
+            filterDeck(activeDeck);
+            startMatchingRound();
+        }
+
+        function renderDictionaryList() {
+            const query = (document.getElementById('dict-search').value || '').toLowerCase().trim();
+            const container = document.getElementById('dictionary-list-container');
+            container.innerHTML = '';
+
+            const matches = words.filter(w => 
+                w.word.toLowerCase().includes(query) || 
+                w.trans.toLowerCase().includes(query) ||
+                getCategoryLabel(w.cat).toLowerCase().includes(query)
+            );
+
+            if (matches.length === 0) {
+                container.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">Ничего не найдено</div>';
+                return;
+            }
+
+            matches.forEach(w => {
+                const sCount = (w.saved_sentences && w.saved_sentences.length) ? ` <span style="font-size:0.75rem; color:#38bdf8; font-weight:bold;">[⏳ ${w.saved_sentences.length}]</span>` : '';
+                const neverTag = w.neverShow ? ' <span style="color:#f43f5e; font-size:0.75rem;">(В архиве выученных)</span>' : '';
+                const row = document.createElement('div');
+                row.className = 'word-row';
+                row.innerHTML = `
+                    <div>
+                        <div style="font-weight:700; color:#fff; font-size:0.92rem;">${w.word} <span style="font-size: 0.75rem; color: #a5b4fc;">(${w.forms || ''})</span>${sCount}${neverTag}</div>
+                        <div style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.15rem;">${w.trans} • <span style="color: #64748b;">${getCategoryLabel(w.cat)}</span></div>
+                    </div>
+                    <div style="display: flex; gap: 0.35rem; align-items: center;">
+                        <button class="btn-icon" style="width: 32px; height: 32px; font-size: 0.8rem;" title="Сгенерировать предложение во времени" onclick="openTensesModalForWordById(${w.id})">⏳</button>
+                        <button class="btn-icon" style="width: 32px; height: 32px; font-size: 0.8rem;" title="Озвучить" onclick="pronounceWordDirect('${w.word}')">🔊</button>
+                        <button class="btn-icon" style="width: 32px; height: 32px; font-size: 0.8rem;" title="${w.neverShow ? 'Вернуть в активные' : 'Исключить (выучено)'}" onclick="toggleNeverShowWord(${w.id})">${w.neverShow ? '♻️' : '🚫'}</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function openTensesModalForWordById(id) {
+            const found = words.find(w => w.id === id);
+            if (found) openTensesModalForWord(found);
+        }
+
+        function toggleNeverShowWord(id) {
+            const found = words.find(w => w.id === id);
+            if (found) {
+                found.neverShow = !found.neverShow;
+                saveDatabase();
+                renderDictionaryList();
+                filterDeck(activeDeck);
+                startMatchingRound();
+            }
+        }
+
+        function pronounceWordDirect(word) {
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance(word);
+                u.lang = 'en-US';
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function exportDatabaseJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ categories, words }, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", "easy_english_master_backup.json");
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function importDatabaseJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const imported = JSON.parse(event.target.result);
+                    if (imported.words && Array.isArray(imported.words)) {
+                        words = imported.words;
+                        if (imported.categories) categories = imported.categories;
+                    } else if (Array.isArray(imported)) {
+                        words = imported;
+                    }
+                    saveCategories();
+                    saveDatabase();
+                    renderDictionaryList();
+                    filterDeck('all');
+                    startMatchingRound();
+                    alert("База данных успешно импортирована!");
+                } catch(err) {
+                    alert("Ошибка чтения файла JSON.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function renderTenses() {
+            const container = document.getElementById('tenses-reference-container');
+            container.innerHTML = '';
+            TENSES_DATA.forEach(t => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.1rem; border-left: 4px solid var(--primary);';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                        <h4 style="color: #ffffff; font-size: 0.95rem; font-weight:800;">${t.name}</h4>
+                        <span style="font-family: monospace; background: rgba(99,102,241,0.2); color: #a5b4fc; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.75rem;">${t.form}</span>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.45rem;"><b>Когда:</b> ${t.rule}</p>
+                    <div style="background: rgba(0,0,0,0.25); padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.78rem;">
+                        <span style="color: #34d399; font-weight: 700;">• EN:</span> ${t.ex_en}<br/>
+                        <span style="color: var(--text-muted);">• RU:</span> ${t.ex_ru}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "easy-english-master-app",
+  "version": "2.0.0",
+  "description": "Flat directory standalone English Learning Web App with No Subfolders",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
